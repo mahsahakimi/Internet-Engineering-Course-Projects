@@ -31,7 +31,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
 
-    // Inject values from application.properties
+    // Injected from the environment (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)
     @Value("${google.client-id}")
     private String googleClientId;
 
