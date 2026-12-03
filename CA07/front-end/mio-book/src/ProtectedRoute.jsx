@@ -1,13 +1,23 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { UserContext } from './UserContex';
+import { isTokenExpired, getValidStoredUser } from './utils/auth';
 
 function ProtectedRoute({ children }) {
-    const { user } = useContext(UserContext);
-    const localUser = !user ? JSON.parse(localStorage.getItem('activeUser')) : null;
+    const { user, setUser } = useContext(UserContext);
+    const localUser = !user ? getValidStoredUser() : null;
     const displayUser = user || localUser;
+    const expired = !displayUser || isTokenExpired(displayUser?.userInfo?.token);
 
-    if (!displayUser) {
+    useEffect(() => {
+        if (expired && user) {
+            localStorage.removeItem('activeUser');
+            setUser(null);
+        }
+    }, [expired, user, setUser]);
+
+    if (expired) {
+        localStorage.removeItem('activeUser');
         return <Navigate to="/signin" replace />;
     }
 
