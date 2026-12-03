@@ -2,13 +2,15 @@ import React from 'react';
 import StarRatingRenderer from '../StarRatingRenderer';
 
 
-function Review({br}) {
+function Review({ br, currentUsername, onDelete }) {
 
     const formatted = new Date(`${br?.date?.year}-${br?.date?.month}-${br?.date?.day}`).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
     });
+
+    const isOwner = Boolean(currentUsername && br?.username === currentUsername);
 
     return (
         <div className="review-card">
@@ -23,9 +25,20 @@ function Review({br}) {
                         <p className="fw-bold mb-1">{br?.username}</p>
                         <p className="text-secondary">{br?.comment}</p>
                     </div>
-                    <div className="col-sm-3 col-4 text-end">
+                    <div className="col-sm-3 col-4 text-end d-flex flex-column align-items-end">
                         <StarRatingRenderer rating={br?.rate}/>
                         <small className="text-secondary">{formatted}</small>
+                        {isOwner && onDelete && (
+                            <button
+                                type="button"
+                                className="btn review-delete-btn mt-2"
+                                title="Delete review"
+                                aria-label="Delete review"
+                                onClick={() => onDelete(br)}
+                            >
+                                <i className="bi bi-trash-fill"></i>
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>

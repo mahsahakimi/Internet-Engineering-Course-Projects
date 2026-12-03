@@ -72,10 +72,38 @@ function BookPage() {
             if (responseData.status === 'success') {
                 setBookreviews(responseData.data);
             } else {
+                setBookreviews(null);
                 console.warn(responseData.message || 'Failed to fetch book reviews.');
             }
         } catch (err) {
             console.error('Fetch error:', err);
+        }
+    };
+
+    const handleDeleteReview = async () => {
+        if (!title) return;
+        try {
+            const response = await fetch(`/api/books/delete_review?title=${encodeURIComponent(title)}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${user.userInfo.token}`,
+                    'Content-Type': 'application/json',
+                },
+            });
+            const responseData = await response.json();
+            if (response.ok && responseData.status === 'success') {
+                fetchBookDetails();
+                if (bookreviews?.reviews?.length === 1 && reviewPage > 1) {
+                    setReviewPage((prev) => prev - 1);
+                } else {
+                    fetchReviews(reviewPage);
+                }
+            } else {
+                navigate('/error', { state: { message: responseData.message || 'Failed to delete review.' } });
+            }
+        } catch (err) {
+            console.error('Delete review error:', err);
+            navigate('/error', { state: { message: 'An error occurred while deleting the review.' } });
         }
     };
 
@@ -139,7 +167,11 @@ function BookPage() {
                         <>
                             {bookreviews.reviews.map((review, index) => (
                                 <React.Fragment key={index}>
-                                    <Review br={review} />
+                                    <Review
+                                        br={review}
+                                        currentUsername={user?.userInfo?.username}
+                                        onDelete={handleDeleteReview}
+                                    />
                                     <hr />
                                 </React.Fragment>
                             ))}
