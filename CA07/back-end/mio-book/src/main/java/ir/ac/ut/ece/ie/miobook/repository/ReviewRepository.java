@@ -26,4 +26,6 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     Double calculateAverageRatingByBook(@Param("book") Book book);
 
     boolean existsByCustomerAndBook(Customer customer, Book book);
+
+    List<Review> findByCustomerAndBook(Customer customer, Book book);
 }

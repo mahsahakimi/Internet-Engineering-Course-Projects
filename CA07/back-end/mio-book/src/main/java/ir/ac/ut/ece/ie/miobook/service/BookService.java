@@ -166,6 +166,29 @@ public class BookService {
         reviewRepository.save(review);
     }
 
+    @Transactional
+    public void deleteReview(User user, String title) {
+        if (user.getRole() != Role.CUSTOMER) {
+            throw new PermissionDeniedException(Role.ADMIN.toString());
+        }
+
+        Customer customer = userRepository.findCustomerByUsername(user.getUsername())
+                .orElseThrow(() -> new UserNotFoundException(user.getUsername()));
+
+        Book book = bookRepository.findById(title)
+                .orElseThrow(() -> new BookNotFoundException(title));
+
+        List<Review> reviews = reviewRepository.findByCustomerAndBook(customer, book);
+        if (reviews.isEmpty()) {
+            throw new NoReviewsException(title);
+        }
+        if (reviews.size() > 1) {
+            throw new MultipleReviewsFoundException(title);
+        }
+
+        reviewRepository.delete(reviews.get(0));
+    }
+
     public Map<String, Object> getBookDetails(String title) {
         Book book = bookRepository.findByTitle(title)
                 .orElseThrow(() -> new BookNotFoundException(title));

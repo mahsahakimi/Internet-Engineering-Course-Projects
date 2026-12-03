@@ -262,6 +262,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(MultipleReviewsFoundException.class)
+    public ResponseEntity<Response> handleMultipleReviewsFoundException(MultipleReviewsFoundException ex) {
+        Response response = new Response("error", ex.getMessage(), null);
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(InvalidYearRangeException.class)
     public ResponseEntity<Response> handleInvalidYearRange(InvalidYearRangeException ex) {
         Response response = new Response("error", ex.getMessage(), null);

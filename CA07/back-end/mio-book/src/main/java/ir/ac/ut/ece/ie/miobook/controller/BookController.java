@@ -111,6 +111,23 @@ public class BookController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @DeleteMapping("/delete_review")
+    public ResponseEntity<Response> deleteReview(
+            HttpServletRequest request,
+            @RequestParam("title") String title) {
+        User user = (User) request.getAttribute("loggedInUser");
+        if (user == null) {
+            throw new UserNotLoggedInException();
+        }
+        if (title == null || title.isEmpty()) {
+            throw new MissingRequiredFieldsException("title");
+        }
+
+        bookService.deleteReview(user, title);
+        Response response = new Response("success", "Review deleted successfully.", null);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @GetMapping("/details") // (show_book_details)
     public ResponseEntity<Response> showBookDetails(
         HttpServletRequest request,
