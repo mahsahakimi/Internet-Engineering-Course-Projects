@@ -21,3 +21,19 @@
     margin-bottom: 1%;
     border: none;
 }
+.review-delete-btn{
+    background-color: #f8d7da;
+    color: #9e1c24;
+    border: none;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.review-delete-btn:hover{
+    background-color: #f1aeb5;
+    color: #84171e;
+}
