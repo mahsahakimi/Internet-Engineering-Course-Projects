@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import '../../stylesheets/General.css';
-import '../../stylesheets/navbar.css';
+import '../../stylesheets/Navbar.css';
 import { useNavigate } from 'react-router-dom';
 import logo from '../../../src/images/LOGO.png';
 import ProfileButton from '../ProfileButton';
