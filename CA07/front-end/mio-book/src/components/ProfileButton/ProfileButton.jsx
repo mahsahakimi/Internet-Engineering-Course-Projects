@@ -1,7 +1,7 @@
 import React, { useContext, useState, useRef, useEffect } from 'react';
 import { UserContext } from '../../UserContex';
 import '../../stylesheets/General.css';
-import '../../stylesheets/navbar.css';
+import '../../stylesheets/Navbar.css';
 import ProfileDropdown from '../ProfileDropdown';
 
 function ProfileButton() {
